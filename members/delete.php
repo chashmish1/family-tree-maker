@@ -9,7 +9,7 @@ require_once '../includes/helpers.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'])) {
         $_SESSION['error'] = 'Invalid request.';
-        header("Location: /dashboard.php");
+        header("Location: ../dashboard.php");
         exit();
     }
     
@@ -20,14 +20,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Verify ownership
     if (!user_owns_tree($conn, $user_id, $tree_id)) {
         $_SESSION['error'] = 'Unauthorized action.';
-        header("Location: /dashboard.php");
+        header("Location: ../dashboard.php");
         exit();
     }
     
     // Verify member belongs to tree
     if (!member_in_tree($conn, $member_id, $tree_id)) {
         $_SESSION['error'] = 'Invalid member.';
-        header("Location: /members/add.php?tree_id=" . $tree_id);
+        header("Location: add.php?tree_id=" . $tree_id);
         exit();
     }
     
@@ -44,6 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     mysqli_stmt_close($stmt);
 }
 
-header("Location: /members/add.php?tree_id=" . $tree_id);
+header("Location: add.php?tree_id=" . $tree_id);
 exit();
 ?>

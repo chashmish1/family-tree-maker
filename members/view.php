@@ -20,7 +20,7 @@ mysqli_stmt_close($stmt);
 // Verify ownership
 if (!$member || $member['user_id'] != $user_id) {
     $_SESSION['error'] = 'Unauthorized access.';
-    header("Location: /dashboard.php");
+    header("Location: ../dashboard.php");
     exit();
 }
 
@@ -60,10 +60,10 @@ $csrf_token = generate_csrf_token();
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="/dashboard.php" class="navbar-brand">Family Tree Builder</a>
+            <a href="../dashboard.php" class="navbar-brand">Family Tree Builder</a>
             <div class="navbar-menu">
-                <a href="/members/add.php?tree_id=<?php echo $member['tree_id']; ?>" class="btn btn-secondary">Back to Tree</a>
-                <a href="/auth/logout.php" class="btn btn-secondary">Logout</a>
+                <a href="add.php?tree_id=<?php echo $member['tree_id']; ?>" class="btn btn-secondary">Back to Tree</a>
+                <a href="../auth/logout.php" class="btn btn-secondary">Logout</a>
             </div>
         </div>
     </nav>
@@ -73,7 +73,7 @@ $csrf_token = generate_csrf_token();
             <div class="profile-header">
                 <h1><?php echo htmlspecialchars($member['full_name']); ?></h1>
                 <div class="profile-actions">
-                    <a href="/members/edit.php?id=<?php echo $member_id; ?>" class="btn btn-primary">Edit</a>
+                    <a href="edit.php?id=<?php echo $member_id; ?>" class="btn btn-primary">Edit</a>
                     <button class="btn btn-danger" onclick="confirmDeleteMember(<?php echo $member_id; ?>, '<?php echo htmlspecialchars($member['full_name'], ENT_QUOTES); ?>', <?php echo $member['tree_id']; ?>)">Delete</button>
                 </div>
             </div>
@@ -112,7 +112,7 @@ $csrf_token = generate_csrf_token();
                             <ul class="relationship-list">
                                 <?php foreach ($parents as $parent): ?>
                                     <li>
-                                        <a href="/members/view.php?id=<?php echo $parent['id']; ?>">
+                                        <a href="view.php?id=<?php echo $parent['id']; ?>">
                                             <?php echo htmlspecialchars($parent['full_name']); ?>
                                         </a>
                                     </li>
@@ -127,7 +127,7 @@ $csrf_token = generate_csrf_token();
                             <ul class="relationship-list">
                                 <?php foreach ($spouses as $spouse): ?>
                                     <li>
-                                        <a href="/members/view.php?id=<?php echo $spouse['id']; ?>">
+                                        <a href="view.php?id=<?php echo $spouse['id']; ?>">
                                             <?php echo htmlspecialchars($spouse['full_name']); ?>
                                         </a>
                                     </li>
@@ -142,7 +142,7 @@ $csrf_token = generate_csrf_token();
                             <ul class="relationship-list">
                                 <?php foreach ($children as $child): ?>
                                     <li>
-                                        <a href="/members/view.php?id=<?php echo $child['id']; ?>">
+                                        <a href="view.php?id=<?php echo $child['id']; ?>">
                                             <?php echo htmlspecialchars($child['full_name']); ?>
                                         </a>
                                     </li>
@@ -164,7 +164,7 @@ $csrf_token = generate_csrf_token();
         <div class="modal-content">
             <h2>Delete Member</h2>
             <p id="deleteMessage"></p>
-            <form method="POST" action="/members/delete.php" id="deleteForm">
+            <form method="POST" action="delete.php" id="deleteForm">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
                 <input type="hidden" name="member_id" id="delete_member_id">
                 <input type="hidden" name="tree_id" id="delete_tree_id">

@@ -12,7 +12,7 @@ $tree_id = isset($_GET['tree_id']) ? intval($_GET['tree_id']) : 0;
 // Verify ownership
 if (!user_owns_tree($conn, $user_id, $tree_id)) {
     $_SESSION['error'] = 'Unauthorized access.';
-    header("Location: /dashboard.php");
+    header("Location: ../dashboard.php");
     exit();
 }
 
@@ -111,7 +111,7 @@ foreach ($members as $member) {
         
         <div class="no-print">
             <button onclick="window.print()" class="btn btn-primary">Print This Page</button>
-            <a href="/members/add.php?tree_id=<?php echo $tree_id; ?>" class="btn btn-secondary">Back to Tree</a>
+            <a href="../members/add.php?tree_id=<?php echo $tree_id; ?>" class="btn btn-secondary">Back to Tree</a>
         </div>
         
         <?php if (empty($members)): ?>

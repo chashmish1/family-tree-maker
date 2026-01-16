@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Verify CSRF token
     if (!verify_csrf_token($_POST['csrf_token'])) {
         $_SESSION['error'] = 'Invalid request.';
-        header("Location: /dashboard.php");
+        header("Location: ../dashboard.php");
         exit();
     }
     
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Verify ownership
     if (!user_owns_tree($conn, $user_id, $tree_id)) {
         $_SESSION['error'] = 'Unauthorized action.';
-        header("Location: /dashboard.php");
+        header("Location: ../dashboard.php");
         exit();
     }
     
@@ -37,6 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     mysqli_stmt_close($stmt);
 }
 
-header("Location: /dashboard.php");
+header("Location: ../dashboard.php");
 exit();
 ?>

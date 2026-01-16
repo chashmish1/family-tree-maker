@@ -12,7 +12,7 @@ $tree_id = isset($_GET['tree_id']) ? intval($_GET['tree_id']) : 0;
 // Verify tree ownership
 if (!user_owns_tree($conn, $user_id, $tree_id)) {
     $_SESSION['error'] = 'Unauthorized access.';
-    header("Location: /dashboard.php");
+    header("Location: ../dashboard.php");
     exit();
 }
 
@@ -106,10 +106,10 @@ $csrf_token = generate_csrf_token();
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="/dashboard.php" class="navbar-brand">Family Tree Builder</a>
+            <a href="../dashboard.php" class="navbar-brand">Family Tree Builder</a>
             <div class="navbar-menu">
-                <a href="/dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
-                <a href="/auth/logout.php" class="btn btn-secondary">Logout</a>
+                <a href="../dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+                <a href="../auth/logout.php" class="btn btn-secondary">Logout</a>
             </div>
         </div>
     </nav>
@@ -204,8 +204,8 @@ $csrf_token = generate_csrf_token();
                                 <h3><?php echo htmlspecialchars($member['full_name']); ?></h3>
                                 <p class="member-gender"><?php echo ucfirst($member['gender']); ?></p>
                                 <div class="member-actions">
-                                    <a href="/members/view.php?id=<?php echo $member['id']; ?>" class="btn btn-sm btn-primary">View</a>
-                                    <a href="/members/edit.php?id=<?php echo $member['id']; ?>" class="btn btn-sm btn-secondary">Edit</a>
+                                    <a href="view.php?id=<?php echo $member['id']; ?>" class="btn btn-sm btn-primary">View</a>
+                                    <a href="edit.php?id=<?php echo $member['id']; ?>" class="btn btn-sm btn-secondary">Edit</a>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -214,7 +214,7 @@ $csrf_token = generate_csrf_token();
                 
                 <?php if (!empty($members)): ?>
                     <div class="tree-actions-footer">
-                        <a href="/export/print.php?tree_id=<?php echo $tree_id; ?>" class="btn btn-primary" target="_blank">Print Tree</a>
+                        <a href="../export/print.php?tree_id=<?php echo $tree_id; ?>" class="btn btn-primary" target="_blank">Print Tree</a>
                     </div>
                 <?php endif; ?>
             </div>

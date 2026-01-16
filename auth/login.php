@@ -8,7 +8,7 @@ require_once '../includes/helpers.php';
 
 // Redirect if already logged in
 if (isset($_SESSION['user_id'])) {
-    header("Location: /dashboard.php");
+    header("Location: ../dashboard.php");
     exit();
 }
 
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     $_SESSION['last_regeneration'] = time();
                     
                     // Redirect to dashboard
-                    header("Location: /dashboard.php");
+                    header("Location: ../dashboard.php");
                     exit();
                 } else {
                     $error = 'Invalid username or password.';

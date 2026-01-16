@@ -3,7 +3,7 @@
 # Enable URL Rewriting
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /
+    RewriteBase /family-tree/
     
     # Redirect to HTTPS (uncomment when SSL is configured)
     # RewriteCond %{HTTPS} off

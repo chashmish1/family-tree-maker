@@ -20,7 +20,7 @@ mysqli_stmt_close($stmt);
 // Verify ownership
 if (!$member || $member['user_id'] != $user_id) {
     $_SESSION['error'] = 'Unauthorized access.';
-    header("Location: /dashboard.php");
+    header("Location: ../dashboard.php");
     exit();
 }
 
@@ -73,10 +73,10 @@ $csrf_token = generate_csrf_token();
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="/dashboard.php" class="navbar-brand">Family Tree Builder</a>
+            <a href="../dashboard.php" class="navbar-brand">Family Tree Builder</a>
             <div class="navbar-menu">
-                <a href="/members/view.php?id=<?php echo $member_id; ?>" class="btn btn-secondary">Cancel</a>
-                <a href="/auth/logout.php" class="btn btn-secondary">Logout</a>
+                <a href="view.php?id=<?php echo $member_id; ?>" class="btn btn-secondary">Cancel</a>
+                <a href="../auth/logout.php" class="btn btn-secondary">Logout</a>
             </div>
         </div>
     </nav>
@@ -129,7 +129,7 @@ $csrf_token = generate_csrf_token();
                 </div>
                 
                 <div class="form-actions">
-                    <a href="/members/view.php?id=<?php echo $member_id; ?>" class="btn btn-secondary">Cancel</a>
+                    <a href="view.php?id=<?php echo $member_id; ?>" class="btn btn-secondary">Cancel</a>
                     <button type="submit" class="btn btn-primary">Save Changes</button>
                 </div>
             </form>

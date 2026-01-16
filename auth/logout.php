@@ -16,6 +16,6 @@ if (isset($_COOKIE[session_name()])) {
 session_destroy();
 
 // Redirect to login
-header("Location: /auth/login.php");
+header("Location: login.php");
 exit();
 ?>

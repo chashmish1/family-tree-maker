@@ -8,7 +8,9 @@ session_start();
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['username'])) {
-    header("Location: /auth/login.php");
+    // Get the base path dynamically
+    $base = str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME'])));
+    header("Location: " . $base . "/auth/login.php");
     exit();
 }
 

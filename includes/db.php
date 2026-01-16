@@ -6,8 +6,8 @@
 
 // Database configuration
 define('DB_HOST', 'localhost');
-define('DB_USER', 'your_username');
-define('DB_PASS', 'your_password');
+define('DB_USER', 'root');
+define('DB_PASS', '');
 define('DB_NAME', 'family_tree_db');
 
 // Create connection

@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Verify CSRF token
     if (!verify_csrf_token($_POST['csrf_token'])) {
         $_SESSION['error'] = 'Invalid request.';
-        header("Location: /dashboard.php");
+        header("Location: ../dashboard.php");
         exit();
     }
     
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     if (empty($tree_name)) {
         $_SESSION['error'] = 'Tree name is required.';
-        header("Location: /dashboard.php");
+        header("Location: ../dashboard.php");
         exit();
     }
     
@@ -36,6 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     mysqli_stmt_close($stmt);
 }
 
-header("Location: /dashboard.php");
+header("Location: ../dashboard.php");
 exit();
 ?>

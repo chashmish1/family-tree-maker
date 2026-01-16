@@ -30,10 +30,10 @@ $csrf_token = generate_csrf_token();
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="/dashboard.php" class="navbar-brand">Family Tree Builder</a>
+            <a href="dashboard.php" class="navbar-brand">Family Tree Builder</a>
             <div class="navbar-menu">
                 <span class="navbar-user">Welcome, <?php echo htmlspecialchars($username); ?></span>
-                <a href="/auth/logout.php" class="btn btn-secondary">Logout</a>
+                <a href="auth/logout.php" class="btn btn-secondary">Logout</a>
             </div>
         </div>
     </nav>
@@ -60,7 +60,7 @@ $csrf_token = generate_csrf_token();
                             Updated: <?php echo format_date($tree['updated_at']); ?>
                         </p>
                         <div class="tree-actions">
-                            <a href="/members/add.php?tree_id=<?php echo $tree['id']; ?>" class="btn btn-primary">Open Tree</a>
+                            <a href="members/add.php?tree_id=<?php echo $tree['id']; ?>" class="btn btn-primary">Open Tree</a>
                             <button class="btn btn-secondary" onclick="showEditTreeModal(<?php echo $tree['id']; ?>, '<?php echo htmlspecialchars($tree['tree_name'], ENT_QUOTES); ?>')">Rename</button>
                             <button class="btn btn-danger" onclick="confirmDeleteTree(<?php echo $tree['id']; ?>, '<?php echo htmlspecialchars($tree['tree_name'], ENT_QUOTES); ?>')">Delete</button>
                         </div>
@@ -74,7 +74,7 @@ $csrf_token = generate_csrf_token();
     <div id="createTreeModal" class="modal">
         <div class="modal-content">
             <h2>Create New Family Tree</h2>
-            <form method="POST" action="/trees/create.php">
+            <form method="POST" action="trees/create.php">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
                 <div class="form-group">
                     <label for="tree_name">Tree Name</label>
@@ -92,7 +92,7 @@ $csrf_token = generate_csrf_token();
     <div id="editTreeModal" class="modal">
         <div class="modal-content">
             <h2>Rename Family Tree</h2>
-            <form method="POST" action="/trees/edit.php">
+            <form method="POST" action="trees/edit.php">
                 <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
                 <input type="hidden" id="edit_tree_id" name="tree_id">
                 <div class="form-group">

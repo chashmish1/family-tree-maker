@@ -1,3 +1,7 @@
+<?php
+// Get the base directory path for proper URL generation
+$base = rtrim(dirname($_SERVER['PHP_SELF']), '/');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,15 +9,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Build and preserve your family history with our easy-to-use Family Tree Builder. Create beautiful family trees, connect generations, and share your heritage.">
     <title>Family Tree Builder - Preserve Your Family History</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo $base; ?>/assets/css/style.css">
 </head>
 <body>
     <nav class="navbar navbar-landing">
         <div class="container">
-            <a href="/" class="navbar-brand">Family Tree Builder</a>
+            <a href="<?php echo $base; ?>/index.php" class="navbar-brand">Family Tree Builder</a>
             <div class="navbar-menu">
-                <a href="/auth/login.php" class="btn btn-secondary">Login</a>
-                <a href="/auth/register.php" class="btn btn-primary">Get Started</a>
+                <a href="<?php echo $base; ?>/auth/login.php" class="btn btn-secondary">Login</a>
+                <a href="<?php echo $base; ?>/auth/register.php" class="btn btn-primary">Get Started</a>
             </div>
         </div>
     </nav>
@@ -24,8 +28,8 @@
                 <h1>Preserve Your Family History</h1>
                 <p class="hero-subtitle">Build beautiful family trees and connect generations with our simple, intuitive platform</p>
                 <div class="hero-actions">
-                    <a href="/auth/register.php" class="btn btn-primary btn-large">Start Building Free</a>
-                    <a href="/auth/login.php" class="btn btn-secondary btn-large">Sign In</a>
+                    <a href="<?php echo $base; ?>/auth/register.php" class="btn btn-primary btn-large">Start Building Free</a>
+                    <a href="<?php echo $base; ?>/auth/login.php" class="btn btn-secondary btn-large">Sign In</a>
                 </div>
             </div>
         </section>
@@ -77,7 +81,7 @@
             <div class="container">
                 <h2>Start Preserving Your Family Legacy Today</h2>
                 <p>Join thousands of families documenting their heritage</p>
-                <a href="/auth/register.php" class="btn btn-primary btn-large">Create Free Account</a>
+                <a href="<?php echo $base; ?>/auth/register.php" class="btn btn-primary btn-large">Create Free Account</a>
             </div>
         </section>
     </main>
